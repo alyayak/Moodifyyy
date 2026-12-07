@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moodify | Your Mood, Your Story</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">🌷 Moodify</div>
+
+    <ul>
+        <li><a href="#home" data-i18n="home">Beranda</a></li>
+        <li><a href="#mood" data-i18n="mood">Cek Mood</a></li>
+        <li><a href="#food" data-i18n="food">Pilih Makanan</a></li>
+        <li><a href="#music" data-i18n="music">Musik</a></li>
+        <li><a href="#movie" data-i18n="movie">Film</a></li>
+        <li><a href="#recap" data-i18n="recap">Rekap Bulanan</a></li>
+    </ul>
+
+    <div class="language-selector">
+        <select id="languageSelect">
+            <option value="id">🇮🇩 Indonesia</option>
+            <option value="en">🇬🇧 English</option>
+        </select>
+    </div>
+</nav>
+
+<section class="hero" id="home">
+    <div class="hero-text">
+        <p class="subtitle" data-i18n="tagline">RUANG KECIL UNTUK KEBAHAGIAANMU 🌸</p>
+
+        <h1>
+            <span data-i18n="headline">Setiap Mood Punya Cerita,</span>
+            <span data-i18n="headline2">Dan Setiap Cerita Berarti.</span>
+        </h1>
+
+        <p data-i18n="description">
+            Ceritakan perasaanmu hari ini. Biarkan Moodify membantumu menemukan musik, film, makanan, dan kebahagiaan kecil.
+        </p>
+
+        <a href="#mood" class="btn" data-i18n="discover">Kenali Mood Kamu 💗</a>
+    </div>
+
+    <div class="hero-image">
+        <div class="flower">🌷</div>
+        <div class="decoration">💗</div>
+        <div class="decoration2">✨</div>
+    </div>
+</section>
+
+<section class="welcome">
+    <h2 data-i18n="reminder">Pengingat Kecil Untukmu 💌</h2>
+    <p data-i18n="reminderText">Apa pun yang kamu rasakan hari ini, ingatlah bahwa setiap emosi layak untuk dipahami.</p>
+</section>
+
+<section id="mood">
+    <div class="section-title">
+        <h2 data-i18n="moodTitle">Bagaimana Perasaanmu Hari Ini?</h2>
+        <p data-i18n="moodDesc">Pilih suasana hati yang paling menggambarkan dirimu.</p>
+    </div>
+
+    <div class="card-container" id="moodOptions"></div>
+
+    <div class="form-box">
+        <h3 data-i18n="journalTitle">Ceritakan Harimu 💌</h3>
+        <p data-i18n="journalDesc">Tuliskan apa pun yang ingin kamu ceritakan.</p>
+
+        <textarea id="dailyStory" data-i18n-placeholder="journalPlaceholder" placeholder="Bagaimana harimu? Ceritakan di sini..."></textarea>
+
+        <button class="primary-btn" onclick="saveMood()" data-i18n="save">Simpan Ceritaku</button>
+    </div>
+</section>
+
+<section id="food">
+    <div class="section-title">
+        <h2 data-i18n="foodTitle">Saatnya Menentukan Makanan! 🍜</h2>
+        <p data-i18n="foodDesc">Tidak ada lagi jawaban terserah!</p>
+    </div>
+
+    <div class="filter-row">
+        <select id="foodCategory">
+            <option value="all">Semua kategori</option>
+            <option value="heavy">Makanan berat</option>
+            <option value="snack">Snack</option>
+            <option value="dessert">Dessert</option>
+            <option value="drink">Minuman</option>
+        </select>
+
+        <select id="foodType">
+            <option value="all">Semua negara</option>
+            <option value="indonesia">Indonesia</option>
+            <option value="japanese">Japanese</option>
+            <option value="korean">Korean</option>
+            <option value="western">Western</option>
+            <option value="chinese">Chinese</option>
+            <option value="thai">Thai</option>
+        </select>
+
+        <select id="foodBudget">
+            <option value="all">Semua budget</option>
+            <option value="15000">Maksimal Rp15.000</option>
+            <option value="30000">Maksimal Rp30.000</option>
+            <option value="50000">Maksimal Rp50.000</option>
+        </select>
+    </div>
+
+    <div style="text-align:center;">
+        <button class="primary-btn" onclick="chooseFood()" data-i18n="surprise">Kejutkan Aku!</button>
+    </div>
+
+    <div class="result-box" id="foodResult">
+        Pilih kategori dan budget makananmu! 🍓
+    </div>
+</section>
+
+<!-- MUSIC MATCH SECTION -->
+
+<section id="music">
+
+    <div class="section-title">
+        <h2>🎧 Music Match</h2>
+        <p>Find songs that match your feelings!</p>
+    </div>
+
+    <div class="music-container">
+
+        <div class="music-intro">
+            <h3>What's Your Mood Today? 🎶</h3>
+
+            <p>
+                Let Moodify find the perfect soundtrack
+                for your feelings.
+            </p>
+        </div>
+
+        <div class="music-filter">
+
+            <label for="musicGenre">Choose Your Genre</label>
+
+            <select id="musicGenre">
+                <option value="all">All Genres</option>
+                <option value="Pop">Pop</option>
+                <option value="K-Pop">K-Pop</option>
+                <option value="Indonesia">Indonesian</option>
+                <option value="Indie">Indie</option>
+                <option value="R&B">R&B</option>
+                <option value="Rock">Rock</option>
+                <option value="Electronic">Electronic</option>
+                <option value="Ambient">Ambient</option>
+                <option value="Instrumental">Instrumental</option>
+            </select>
+
+        </div>
+
+        <div class="music-buttons">
+
+            <button onclick="recommendMusic()" class="primary-btn">
+                💗 Match My Mood
+            </button>
+
+            <button onclick="surpriseMusic()" class="primary-btn">
+                🎲 Surprise Me!
+            </button>
+
+        </div>
+
+        <div id="musicResult" class="music-result">
+
+            <div class="music-empty">
+                <span>🎧</span>
+                <h3>Your Music Awaits!</h3>
+                <p>Save your mood and discover your soundtrack.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- END MUSIC MATCH SECTION -->
+
+<section id="movie">
+
+    <div class="section-title">
+        <h2>🎬 Movie Match</h2>
+        <p>Find the perfect movie for your current mood!</p>
+    </div>
+
+    <div class="movie-container">
+
+        <div class="movie-intro">
+            <h3>What do you want to watch today? 🍿</h3>
+            <p>
+                Let Moodify find a movie that matches your feelings.
+                Choose a genre or let us surprise you!
+            </p>
+        </div>
+
+        <!-- GENRE FILTER -->
+        <div class="filter-row">
+            <select id="movieGenre">
+                <option value="all">All Genres</option>
+                <option value="Animation">Animation</option>
+                <option value="Adventure">Adventure</option>
+                <option value="Comedy">Comedy</option>
+                <option value="Drama">Drama</option>
+                <option value="Fantasy">Fantasy</option>
+                <option value="Romance">Romance</option>
+                <option value="Action">Action</option>
+                <option value="Mystery">Mystery</option>
+                <option value="Sci-Fi">Sci-Fi</option>
+                <option value="Musical">Musical</option>
+            </select>
+        </div>
+
+        <!-- BUTTONS -->
+        <div class="movie-buttons">
+            <button
+                class="primary-btn"
+                onclick="recommendMovies()">
+                💗 Match My Mood
+            </button>
+
+            <button
+                class="primary-btn"
+                onclick="surpriseMovie()">
+                🎲 Surprise Me!
+            </button>
+        </div>
+
+        <!-- MOVIE RESULT -->
+        <div id="movieResult" class="result-box">
+            <div class="movie-placeholder">
+                <span>🍿</span>
+                <h3>Your movie will appear here!</h3>
+                <p>
+                    Choose your mood and discover your next favorite movie.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="recap">
+    <div class="section-title">
+        <h2 data-i18n="recapTitle">Perjalanan Mood Kamu ✨</h2>
+        <p>Your monthly emotional journey.</p>
+    </div>
+
+    <div id="recapResult"></div>
+
+    <div class="advice">
+        <h3 data-i18n="monthlyAdvice">Pesan Kecil Untukmu 💗</h3>
+        <p id="monthlyAdvice">Catat mood kamu untuk mendapatkan pesan bulanan.</p>
+    </div>
+</section>
+
+<section id="history">
+    <div class="section-title">
+        <h2 data-i18n="historyTitle">Riwayat Mood</h2>
+    </div>
+
+    <div id="historyList"></div>
+</section>
+
+<section id="letter">
+    <div class="section-title">
+        <h2 data-i18n="letterTitle">Surat Untuk Diriku di Masa Depan 💌</h2>
+        <p>Write something your future self should remember.</p>
+    </div>
+
+    <form class="form-box" id="letterForm">
+        <textarea id="futureLetter" placeholder="Dear Future Me..."></textarea>
+        <button class="primary-btn" type="submit">Save My Letter 💗</button>
+    </form>
+</section>
+
+<footer>
+    <h2>🌷 Moodify</h2>
+    <p>Every Mood Has a Story, And Every Story Matters.</p>
+    <p>Made with 💗 for everyone.</p>
+</footer>
+
+<script src="js/language.js"></script>
+<script src="js/mood.js"></script>
+<script src="js/food.js"></script>
+<script src="js/music.js"></script>
+<script src="js/movie.js"></script>
+<script src="js/recap.js"></script>
+<script src="js/script.js"></script>
+
+</body>
+</html>

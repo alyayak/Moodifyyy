@@ -1,0 +1,651 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --pink: #e9a8c3;
+    --dark-pink: #c87598;
+    --light-pink: #f9dce8;
+    --cream: #fff9f5;
+    --purple: #e9e0f5;
+    --text: #59434d;
+    --muted: #927d86;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--cream);
+    color: var(--text);
+}
+
+button, select {
+    cursor: pointer;
+}
+
+button {
+    border: none;
+}
+
+section {
+    padding: 80px 9%;
+    scroll-margin-top: 30px;
+}
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 7%;
+    background: rgba(255,249,245,.96);
+    box-shadow: 0 3px 15px rgba(100,60,80,.05);
+}
+
+.logo {
+    color: var(--dark-pink);
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.navbar a:hover {
+    color: var(--dark-pink);
+}
+
+.language-selector select {
+    padding: 9px 12px;
+    border: 1px solid var(--pink);
+    border-radius: 20px;
+    background: white;
+    color: var(--text);
+    outline: none;
+}
+
+.hero {
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.hero-text {
+    max-width: 580px;
+}
+
+.subtitle {
+    color: var(--dark-pink);
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    line-height: 1.4;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: var(--dark-pink);
+}
+
+.hero-text > p:not(.subtitle) {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--pink);
+    color: white;
+    padding: 13px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: var(--dark-pink);
+    transform: translateY(-3px);
+}
+
+.hero-image {
+    width: 300px;
+    height: 300px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--light-pink);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.flower {
+    font-size: 130px;
+}
+
+.decoration, .decoration2 {
+    position: absolute;
+    font-size: 40px;
+}
+
+.decoration {
+    top: 20px;
+    right: 20px;
+}
+
+.decoration2 {
+    bottom: 20px;
+    left: 20px;
+}
+
+.welcome {
+    background: #f9e7ee;
+    text-align: center;
+}
+
+.welcome h2 {
+    color: var(--dark-pink);
+    margin-bottom: 15px;
+}
+
+.welcome p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-title h2 {
+    color: var(--dark-pink);
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.section-title p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: white;
+    border-radius: 20px;
+    padding: 22px 15px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(100,60,80,.06);
+    transition: .3s;
+    border: 2px solid transparent;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card.selected {
+    border-color: var(--pink);
+    background: #fff0f6;
+}
+
+.card .emoji {
+    font-size: 40px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.card h3 {
+    font-size: 14px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.form-box {
+    background: white;
+    border-radius: 22px;
+    padding: 30px;
+    max-width: 750px;
+    margin: 30px auto 0;
+    box-shadow: 0 5px 20px rgba(100,60,80,.05);
+}
+
+.form-box label {
+    display: block;
+    margin: 15px 0 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-box textarea,
+.form-box input,
+.form-box select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #f0d9e2;
+    border-radius: 12px;
+    outline: none;
+    background: #fffdfd;
+    color: var(--text);
+}
+
+.form-box textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.primary-btn {
+    background: var(--pink);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 25px;
+    margin-top: 18px;
+    font-weight: 600;
+}
+
+.primary-btn:hover {
+    background: var(--dark-pink);
+}
+
+.result-box {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    margin: 25px auto;
+    max-width: 750px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(100,60,80,.06);
+}
+
+.result-box h3 {
+    color: var(--dark-pink);
+    margin-bottom: 10px;
+}
+
+.result-box p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.result-poster {
+    width: 160px;
+    max-width: 100%;
+    border-radius: 15px;
+    margin: 15px auto;
+}
+
+.filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.filter-row select {
+    padding: 11px 15px;
+    border-radius: 20px;
+    border: 1px solid var(--pink);
+    background: white;
+    color: var(--text);
+}
+
+.food-result {
+    font-size: 24px;
+    color: var(--dark-pink);
+    font-weight: 700;
+    margin: 15px;
+}
+
+.advice {
+    background: #f9e7ee;
+    border-radius: 22px;
+    padding: 30px;
+    text-align: center;
+    margin-top: 25px;
+}
+
+.advice h3 {
+    color: var(--dark-pink);
+    margin-bottom: 15px;
+}
+
+.advice p {
+    line-height: 1.9;
+    font-size: 13px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 15px;
+}
+
+.stat-card {
+    background: white;
+    padding: 20px;
+    text-align: center;
+    border-radius: 18px;
+}
+
+.stat-card h3 {
+    color: var(--dark-pink);
+    font-size: 25px;
+}
+
+.stat-card p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.history-item {
+    background: white;
+    padding: 18px;
+    border-radius: 15px;
+    margin: 12px 0;
+    font-size: 13px;
+}
+
+footer {
+    background: #f9e7ee;
+    padding: 35px;
+    text-align: center;
+    color: var(--dark-pink);
+    font-size: 13px;
+}
+
+.hidden {
+    display: none;
+}
+
+@media(max-width: 850px) {
+    .navbar {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .navbar ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media(max-width: 500px) {
+    section {
+        padding: 55px 6%;
+    }
+
+    .hero-image {
+        width: 220px;
+        height: 220px;
+    }
+
+    .flower {
+        font-size: 95px;
+    }
+
+    .navbar ul {
+        gap: 12px;
+    }
+}
+
+.movie-container {
+    max-width: 850px;
+    margin: auto;
+    padding: 20px;
+}
+
+.movie-intro {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.movie-intro h3 {
+    color: #65465b;
+    font-size: 22px;
+}
+
+.movie-intro p {
+    color: #888;
+    line-height: 1.6;
+}
+
+.movie-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.movie-placeholder {
+    text-align: center;
+    padding: 30px;
+}
+
+.movie-placeholder span {
+    font-size: 55px;
+}
+
+.movie-placeholder h3 {
+    color: #65465b;
+}
+
+.movie-placeholder p {
+    color: #999;
+}
+
+@media(max-width:600px) {
+    .movie-buttons {
+        flex-direction: column;
+    }
+}
+
+/* =========================
+   MUSIC MATCH
+========================= */
+
+.music-container {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+}
+
+.music-intro {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.music-intro h3 {
+    color: #65465b;
+    font-size: 23px;
+}
+
+.music-intro p {
+    color: #888;
+    line-height: 1.6;
+}
+
+.music-filter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.music-filter label {
+    color: #65465b;
+    font-weight: bold;
+}
+
+.music-filter select {
+    width: 230px;
+    padding: 12px;
+    border: 1px solid #e8c9d8;
+    border-radius: 12px;
+    background: white;
+    color: #65465b;
+    outline: none;
+}
+
+.music-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.music-result {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 18px;
+}
+
+.music-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.06);
+    transition: 0.3s;
+}
+
+.music-card:hover {
+    transform: translateY(-5px);
+}
+
+.music-icon {
+    min-width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fce3ed;
+    border-radius: 15px;
+    font-size: 30px;
+}
+
+.music-info {
+    min-width: 0;
+}
+
+.music-info h3 {
+    color: #65465b;
+    margin: 10px 0 5px;
+    font-size: 17px;
+}
+
+.music-info p {
+    color: #999;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.music-genre {
+    background: #eee3fa;
+    color: #9069ad;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 11px;
+}
+
+.music-link {
+    display: inline-block;
+    padding: 8px 13px;
+    background: #fce3ed;
+    color: #b45d82;
+    text-decoration: none;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.music-link:hover {
+    background: #f5c6da;
+}
+
+.music-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px 20px;
+    background: white;
+    border-radius: 20px;
+}
+
+.music-empty span {
+    font-size: 50px;
+}
+
+.music-empty h3 {
+    color: #65465b;
+    margin: 15px 0 8px;
+}
+
+.music-empty p {
+    color: #999;
+}
+
+@media (max-width: 600px) {
+
+    .music-buttons {
+        flex-direction: column;
+    }
+
+    .music-buttons button {
+        width: 100%;
+    }
+
+    .music-card {
+        padding: 15px;
+    }
+
+}
